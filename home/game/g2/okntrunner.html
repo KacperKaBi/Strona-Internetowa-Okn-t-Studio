@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OKN’T Runner | OKN’T Studio</title>
+<link rel="icon" href="../../img/logo.png" type="image/png">
+<link rel="stylesheet" href="../game.css">
+<script defer src="../../assets/studio.js"></script>
+
+<style>
+:root {
+    --bg1: #000000;
+    --bg2: #080808;
+    --bg3: #141414;
+    --accent: #b0b0b0;
+    --accent-soft: rgba(220,220,220,0.35);
+    --accent-hard: #f2f2f2;
+    --white-soft: rgba(255,255,255,0.08);
+    --danger: #eeeeee;
+}
+
+/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: radial-gradient(circle at top, var(--bg3), var(--bg1));
+    min-height: 100svh;
+    overflow-x: clip;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "JetBrains Mono", monospace;
+    color: #ffffff;
+}
+
+/* GAME WRAPPER */
+.game {
+    width: 100%;
+    padding: 18px;
+    background: rgba(0,0,0,0.55);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 0 40px rgba(0,0,0,0.9);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 205px;
+    gap: 16px;
+}
+
+/* HUD */
+.hud {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.title {
+    font-size: 16px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+}
+
+.stat {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+}
+
+.stat span {
+    color: var(--accent-hard);
+}
+
+/* TERMINAL */
+#log {
+    margin-top: 8px;
+    height: 180px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    padding: 8px;
+    overflow-y: auto;
+}
+
+/* hide scrollbar */
+#log {
+    scrollbar-width: none;
+}
+#log::-webkit-scrollbar {
+    display: none;
+}
+
+/* BUTTON PANEL */
+.buttons-panel {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.buttons-panel button {
+    width: 100%;
+}
+
+/* BUTTONS */
+button {
+    padding: 8px 18px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #ffffff;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+button:hover {
+    background: rgba(255,255,255,0.14);
+    transform: translateY(-1px);
+    box-shadow: 0 0 12px rgba(0,0,0,0.6);
+}
+button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* ARENA */
+#arena {
+    width: 460px;
+    height: 460px;
+    background: radial-gradient(circle, rgba(255,255,255,0.03), rgba(0,0,0,0.9));
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+    position: absolute;
+    inset: 0 auto auto 0;
+    overflow: hidden;
+    transform-origin: top left;
+}
+
+/* Gracz */
+.player {
+    width: 26px;
+    height: 26px;
+    position: absolute;
+    background-image: url("character.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Punkt */
+.orb {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 12px rgba(255,255,255,0.4);
+    position: absolute;
+}
+
+/* ENEMY */
+.enemy {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 0 16px rgba(255,255,255,0.25);
+    position: absolute;
+}
+
+/* ENEMY HIT */
+.enemy.danger {
+    background: rgba(230,230,230,0.25);
+    border-color: var(--danger);
+    box-shadow: 0 0 18px rgba(230,230,230,0.7);
+}
+
+/* FLASH HIT */
+.flash-hit {
+    animation: flashHit 0.25s ease-out;
+}
+@keyframes flashHit {
+    0% { box-shadow: 0 0 0 rgba(230,230,230,0.0); }
+    50% { box-shadow: 0 0 40px rgba(230,230,230,0.9); }
+    100% { box-shadow: 0 0 0 rgba(230,230,230,0.0); }
+}
+
+/* FLASH SCORE */
+.flash-score {
+    animation: flashScore 0.25s ease-out;
+}
+@keyframes flashScore {
+    0% { box-shadow: 0 0 0 rgba(220,220,220,0.0); }
+    50% { box-shadow: 0 0 40px rgba(220,220,220,0.9); }
+    100% { box-shadow: 0 0 0 rgba(220,220,220,0.0); }
+}
+
+.arena-frame {
+    position: relative;
+    width: min(460px, 100%);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 14px;
+}
+.direction-pad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.direction-pad button { min-height: 44px; padding: 0; touch-action: none; font-size: 1.15rem; }
+.direction-pad button:active { background: #444; }
+.hud { min-width: 0; }
+.hud .title { color: #eee; }
+@media (max-width: 640px) {
+    .game { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 11px; }
+    .hud { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .hud :is(.title, #log, .buttons-panel, .direction-pad) { grid-column: 1 / -1; }
+    .buttons-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; gap: 4px; }
+    .buttons-panel button { min-height: 42px; padding: 5px; letter-spacing: 0; }
+    #log { height: 42px; margin-top: 3px; }
+}
+</style>
+</head>
+<body>
+
+<main class="game-shell">
+  <a class="game-back" href="../gra.html">← Wróć do gier</a>
+  <h1>OKN’T Runner</h1>
+  <p class="game-help">Zbieraj białe punkty i omijaj kwadraty. Użyj klawiszy WASD, strzałek lub przycisków pod planszą.</p>
+  <div class="game">
+    <div class="arena-frame"><div id="arena" aria-label="Plansza gry"></div></div>
+
+    <div class="hud">
+        <div class="title">Wynik</div>
+
+        <div class="stat">PUNKTY: <span id="score">0</span></div>
+        <div class="stat">COMBO: <span id="combo">0</span></div>
+        <div class="stat">POZIOM: <span id="level">1</span></div>
+        <div class="stat">ŻYCIA: <span id="lives">3</span></div>
+
+        <div id="log"></div>
+
+        <div class="buttons-panel">
+            <button id="startBtn">START</button>
+            <button id="resetBtn">RESET</button>
+            <button type="button" data-audio-toggle="bg-music" aria-pressed="false">Włącz muzykę</button>
+        </div>
+        <div class="direction-pad" aria-label="Przyciski kierunku">
+            <button type="button" data-key="ArrowLeft" aria-label="W lewo">←</button>
+            <button type="button" data-key="ArrowUp" aria-label="W górę">↑</button>
+            <button type="button" data-key="ArrowDown" aria-label="W dół">↓</button>
+            <button type="button" data-key="ArrowRight" aria-label="W prawo">→</button>
+        </div>
+    </div>
+  </div>
+  <audio id="bg-music" src="../gramusic.mp3" preload="none" loop></audio>
+</main>
+
+<script>
+const arena = document.getElementById("arena");
+const scoreEl = document.getElementById("score");
+const comboEl = document.getElementById("combo");
+const levelEl = document.getElementById("level");
+const livesEl = document.getElementById("lives");
+const logEl = document.getElementById("log");
+const startBtn = document.getElementById("startBtn");
+const resetBtn = document.getElementById("resetBtn");
+
+const ARENA_SIZE = 460;
+const frame = arena.parentElement;
+const moveKeys = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "KeyW", "KeyA", "KeyS", "KeyD"]);
+new ResizeObserver(() => {
+    arena.style.transform = `scale(${frame.clientWidth / ARENA_SIZE})`;
+}).observe(frame);
+
+let player = null;
+let orbs = [];
+let enemies = [];
+
+let score = 0;
+let combo = 0;
+let level = 1;
+let lives = 3;
+
+const keys = new Set();
+const touchKeys = new Set();
+let running = false;
+let lastTime = performance.now();
+let orbSpawnTimer = 0;
+let enemySpawnTimer = 0;
+
+function log(msg) {
+    const line = document.createElement("div");
+    line.textContent = msg;
+
+    while (logEl.children.length >= 8) {
+        logEl.removeChild(logEl.firstChild);
+    }
+
+    logEl.appendChild(line);
+}
+
+function updateHUD() {
+    scoreEl.textContent = score;
+    comboEl.textContent = combo;
+    levelEl.textContent = level;
+    livesEl.textContent = lives;
+}
+
+function createPlayer() {
+    player = document.createElement("div");
+    player.className = "player";
+    player.style.left = (ARENA_SIZE / 2 - 13) + "px";
+    player.style.top = (ARENA_SIZE / 2 - 13) + "px";
+    arena.appendChild(player);
+}
+
+function resetGame() {
+    score = 0;
+    combo = 0;
+    level = 1;
+    lives = 3;
+    running = false;
+    keys.clear();
+    touchKeys.clear();
+    orbSpawnTimer = 0;
+    enemySpawnTimer = 0;
+
+    orbs.forEach(o => o.el.remove());
+    enemies.forEach(e => e.el.remove());
+    orbs = [];
+    enemies = [];
+
+    const music = document.getElementById("bg-music");
+    music.pause();
+    if (music.readyState > 0) music.currentTime = 0;
+
+    if (player) player.remove();
+    createPlayer();
+    updateHUD();
+    logEl.replaceChildren();
+    startBtn.disabled = false;
+    log("Gotowy do gry.");
+}
+
+function spawnOrb() {
+    const orbEl = document.createElement("div");
+    orbEl.className = "orb";
+
+    const margin = 20;
+    const x = margin + Math.random() * (ARENA_SIZE - 2 * margin - 10);
+    const y = margin + Math.random() * (ARENA_SIZE - 2 * margin - 10);
+
+    orbEl.style.left = x + "px";
+    orbEl.style.top = y + "px";
+
+    arena.appendChild(orbEl);
+    orbs.push({ el: orbEl, x, y });
+}
+
+function spawnEnemy() {
+    const enemyEl = document.createElement("div");
+    enemyEl.className = "enemy";
+
+    const side = Math.floor(Math.random() * 4);
+    let x, y, vx, vy;
+
+    const speedBase = 40 + level * 10;
+
+    if (side === 0) {
+        x = Math.random() * (ARENA_SIZE - 22);
+        y = -22;
+        vx = (Math.random() - 0.5) * 40;
+        vy = speedBase;
+    } else if (side === 1) {
+        x = Math.random() * (ARENA_SIZE - 22);
+        y = ARENA_SIZE + 22;
+        vx = (Math.random() - 0.5) * 40;
+        vy = -speedBase;
+    } else if (side === 2) {
+        x = -22;
+        y = Math.random() * (ARENA_SIZE - 22);
+        vx = speedBase;
+        vy = (Math.random() - 0.5) * 40;
+    } else {
+        x = ARENA_SIZE + 22;
+        y = Math.random() * (ARENA_SIZE - 22);
+        vx = -speedBase;
+        vy = (Math.random() - 0.5) * 40;
+    }
+
+    enemyEl.style.left = x + "px";
+    enemyEl.style.top = y + "px";
+
+    arena.appendChild(enemyEl);
+    enemies.push({ el: enemyEl, x, y, vx, vy });
+}
+
+function movePlayer(dt) {
+    if (!player) return;
+    let x = parseFloat(player.style.left);
+    let y = parseFloat(player.style.top);
+    const speed = 160 + level * 20;
+
+    if (keys.has("ArrowUp") || touchKeys.has("ArrowUp") || keys.has("KeyW")) y -= speed * dt;
+    if (keys.has("ArrowDown") || touchKeys.has("ArrowDown") || keys.has("KeyS")) y += speed * dt;
+    if (keys.has("ArrowLeft") || touchKeys.has("ArrowLeft") || keys.has("KeyA")) x -= speed * dt;
+    if (keys.has("ArrowRight") || touchKeys.has("ArrowRight") || keys.has("KeyD")) x += speed * dt;
+
+    if (x < 0) x = 0;
+    if (y < 0) y = 0;
+    if (x > ARENA_SIZE - 26) x = ARENA_SIZE - 26;
+    if (y > ARENA_SIZE - 26) y = ARENA_SIZE - 26;
+
+    player.style.left = x + "px";
+    player.style.top = y + "px";
+}
+
+function updateEnemies(dt) {
+    for (let i = enemies.length - 1; i >= 0; i--) {
+        const enemy = enemies[i];
+        enemy.x += enemy.vx * dt;
+        enemy.y += enemy.vy * dt;
+
+        enemy.el.style.left = enemy.x + "px";
+        enemy.el.style.top = enemy.y + "px";
+
+        if (
+            enemy.x < -40 || enemy.x > ARENA_SIZE + 40 ||
+            enemy.y < -40 || enemy.y > ARENA_SIZE + 40
+        ) {
+            enemy.el.remove();
+            enemies.splice(i, 1);
+        }
+    }
+}
+
+function checkCollisions() {
+    if (!player) return;
+    const px = parseFloat(player.style.left) + 13;
+    const py = parseFloat(player.style.top) + 13;
+
+    // ORBS
+    for (let i = orbs.length - 1; i >= 0; i--) {
+        const orb = orbs[i];
+        const ox = orb.x + 5;
+        const oy = orb.y + 5;
+        const dx = px - ox;
+        const dy = py - oy;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < 18) {
+            score += 10 + combo;
+            combo += 1;
+            updateHUD();
+            orb.el.classList.add("flash-score");
+            setTimeout(() => orb.el.remove(), 120);
+            orbs.splice(i, 1);
+
+            if (combo % 5 === 0) {
+                level += 1;
+                log("LEVEL UP " + level);
+                updateHUD();
+            }
+        }
+    }
+
+    // Przeszkody
+    for (let i = enemies.length - 1; i >= 0; i--) {
+        const enemy = enemies[i];
+        const ex = enemy.x + 11;
+        const ey = enemy.y + 11;
+        const dx = px - ex;
+        const dy = py - ey;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < 20) {
+            lives -= 1;
+            combo = 0;
+            updateHUD();
+            enemy.el.classList.add("danger");
+            arena.classList.add("flash-hit");
+            setTimeout(() => {
+                enemy.el.remove();
+                arena.classList.remove("flash-hit");
+            }, 200);
+            enemies.splice(i, 1);
+            log("HIT! ŻYCIA: " + lives);
+
+            if (lives <= 0) {
+                running = false;
+                document.getElementById("bg-music").pause();
+                log("Koniec gry. Użyj Reset, aby zacząć od nowa.");
+                break;
+            }
+        }
+    }
+}
+
+function gameLoop(now) {
+    const dt = Math.min(0.06, (now - lastTime) / 1000);
+    lastTime = now;
+
+    if (running) {
+        movePlayer(dt);
+        updateEnemies(dt);
+        checkCollisions();
+
+        orbSpawnTimer += dt;
+        enemySpawnTimer += dt;
+
+        if (running && orbSpawnTimer > 0.9 && orbs.length < 14) {
+            spawnOrb();
+            orbSpawnTimer = 0;
+        }
+
+        if (running && enemySpawnTimer > Math.max(0.4, 1.4 - level * 0.1)) {
+            spawnEnemy();
+            enemySpawnTimer = 0;
+        }
+    }
+
+    requestAnimationFrame(gameLoop);
+}
+
+document.addEventListener("keydown", event => {
+    if (!running || !moveKeys.has(event.code)) return;
+    if (event.code.startsWith("Arrow")) event.preventDefault();
+    keys.add(event.code);
+});
+document.addEventListener("keyup", event => keys.delete(event.code));
+window.addEventListener("blur", () => {
+    keys.clear();
+    touchKeys.clear();
+});
+
+document.querySelectorAll("[data-key]").forEach(button => {
+    const key = button.dataset.key;
+    button.addEventListener("pointerdown", event => {
+        if (!running) return;
+        event.preventDefault();
+        button.setPointerCapture(event.pointerId);
+        touchKeys.add(key);
+    });
+    for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) {
+        button.addEventListener(name, () => touchKeys.delete(key));
+    }
+});
+
+startBtn.addEventListener("click", () => {
+    if (running || lives <= 0) return;
+    running = true;
+    startBtn.disabled = true;
+    log("Start.");
+});
+resetBtn.addEventListener("click", resetGame);
+resetGame();
+requestAnimationFrame(gameLoop);
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Studio tworzące gry, boty Discord, animacje i magazyn.">
+  <title>Studio | OKN’T Studio</title>
+  <link rel="icon" href="img/logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/studio.css">
+  <script defer src="assets/studio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#tresc">Przejdź do treści</a>
+  <div class="sky" data-stars aria-hidden="true"></div>
+  <header class="site-top">
+    <div class="shell top-inner">
+      <a class="brand" href="home.html"><img src="img/logo.png" width="36" height="36" alt=""> OKN’T Studio</a>
+      <nav class="site-nav" aria-label="Menu studia">
+        <a href="home.html" aria-current="page">Studio</a>
+        <a href="botoknt/mainbot.html">Bot</a>
+        <a href="game/gra.html">Gry</a>
+        <a href="discord/discord.html">Discord</a>
+        <a href="blog/blog.html">Blog</a>
+        <a href="animation/animacja.html">Animacje</a>
+        <a href="shop/sklep.html">Sklep</a>
+        <a href="contact/kontakt.html">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="tresc">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>OKN’T Studio<span>.</span></h1>
+        <p>Tworzymy gry, boty Discord i animacje. Budujemy rzeczy, których sami chcielibyśmy używać, i pokazujemy je naszej społeczności.</p>
+        <div class="actions">
+          <a class="button primary" href="#projekty">Zobacz projekty <span aria-hidden="true">↓</span></a>
+          <a class="button" href="discord/discord.html">Nasza społeczność</a>
+          <button class="button" type="button" data-audio-toggle="studio-audio" aria-pressed="false">Włącz muzykę</button>
+        </div>
+        <audio id="studio-audio" src="music.mp3" preload="none" loop></audio>
+      </div>
+      <div class="hero-art" aria-hidden="true"><img src="img/logo.png" alt=""></div>
+    </section>
+    <section id="projekty" class="section" aria-labelledby="projekty-tytul">
+      <h2 class="section-title" id="projekty-tytul">Projekty studia</h2>
+      <div class="grid">
+        <article class="card">
+          <img class="card-cover" src="game/img/runner.png" alt="" loading="lazy">
+          <h3>Gry</h3>
+          <p>Celność, refleks i wytrzymałość. Wszystkie gry uruchomisz w przeglądarce.</p>
+          <a class="button" href="game/gra.html">Wybierz grę</a>
+        </article>
+        <article class="card">
+          <img class="card-cover" src="botoknt/img/showcase1.png" alt="" loading="lazy">
+          <h3>Bot OKN’T</h3>
+          <p>Strona bota Discord z zaproszeniem, instrukcją instalacji i dokumentacją.</p>
+          <a class="button" href="botoknt/mainbot.html">Zobacz bota</a>
+        </article>
+        <article class="card">
+          <img class="card-cover" src="blog/media/tatry.webp" alt="" loading="lazy">
+          <h3>Magazyn</h3>
+          <p>Artykuły o kulturze, technologii, podróżach i świecie.</p>
+          <a class="button" href="blog/blog.html">Czytaj blog</a>
+        </article>
+        <article class="card">
+          <h3>Animacje</h3>
+          <p>Księżyc studia w trzech ruchomych scenach.</p>
+          <a class="button" href="animation/animacja.html">Otwórz animacje</a>
+        </article>
+        <article class="card">
+          <h3>Społeczność</h3>
+          <p>Rozmowy i miejsce na pomysły do kolejnych projektów.</p>
+          <a class="button" href="discord/discord.html">Zobacz Discord</a>
+        </article>
+        <article class="card">
+          <h3>Sklep</h3>
+          <p>Tapety i znak OKN’T Studio do pobrania.</p>
+          <a class="button" href="shop/sklep.html">Zobacz pliki</a>
+        </article>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="galeria-tytul">
+      <h2 class="section-title" id="galeria-tytul">Galeria</h2>
+      <div class="gallery" data-gallery>
+        <button type="button" aria-label="Powiększ grafikę 1">
+          <img src="img/galeria1.png" alt="Grafika 1 z galerii OKN’T Studio" loading="lazy">
+        </button>
+        <button type="button" aria-label="Powiększ grafikę 2">
+          <img src="img/galeria2.png" alt="Grafika 2 z galerii OKN’T Studio" loading="lazy">
+        </button>
+        <button type="button" aria-label="Powiększ grafikę 3">
+          <img src="img/galeria3.png" alt="Grafika 3 z galerii OKN’T Studio" loading="lazy">
+        </button>
+        <button type="button" aria-label="Powiększ grafikę 4">
+          <img src="img/galeria4.png" alt="Grafika 4 z galerii OKN’T Studio" loading="lazy">
+        </button>
+        <button type="button" aria-label="Powiększ grafikę 5">
+          <img src="img/galeria5.png" alt="Grafika 5 z galerii OKN’T Studio" loading="lazy">
+        </button>
+        <button type="button" aria-label="Powiększ grafikę 6">
+          <img src="img/galeria6.png" alt="Grafika 6 z galerii OKN’T Studio" loading="lazy">
+        </button>
+      </div>
+      <dialog data-gallery-dialog aria-label="Podgląd grafiki">
+        <form method="dialog"><button class="button" type="submit">Zamknij</button></form>
+        <img alt="">
+      </dialog>
+    </section>
+  </main>
+  <footer class="studio-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="home.html"><img src="img/logo.png" width="36" height="36" alt=""> OKN’T Studio</a>
+      <nav aria-label="Stopka">
+        <a class="text-link" href="blog/blog.html">Blog</a>
+        <a class="text-link" href="botoknt/docs/privacy.html">Prywatność bota</a>
+        <a class="text-link" href="contact/kontakt.html">Kontakt</a>
+      </nav>
+      <p>© OKN’T Studio</p>
+    </div>
+  </footer>
+</body>
+</html>
