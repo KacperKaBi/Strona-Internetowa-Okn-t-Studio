@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="OKN’T Studio. Gry w przeglądarce, bot Discord, animacje i magazyn.">
+  <title>OKN’T Studio</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="stylesheet" href="home/assets/studio.css">
+  <script defer src="home/assets/studio.js"></script>
+</head>
+<body>
+  <div class="sky" data-stars aria-hidden="true"></div>
+  <main class="entry shell">
+    <div class="entry-content">
+      <a class="moon-scene" href="home/home.html" aria-label="Przejdź do strony głównej OKN’T Studio">
+        <img src="logo.png" alt="">
+      </a>
+      <h1>OKN’T Studio</h1>
+      <div class="actions">
+        <a class="button primary" href="home/home.html">Wejdź do studia <span aria-hidden="true">→</span></a>
+        <button class="button" type="button" data-audio-toggle="intro-audio" aria-pressed="false">Włącz muzykę</button>
+      </div>
+      <audio id="intro-audio" src="music1.mp3" preload="none" loop></audio>
+    </div>
+  </main>
+</body>
+</html>
