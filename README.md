@@ -1,2 +1,0 @@
-# Oknt
-Strona Oknt
